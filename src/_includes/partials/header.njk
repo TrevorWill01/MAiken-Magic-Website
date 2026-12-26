@@ -1,9 +1,8 @@
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{{ '/' | url }}">
-      <span class="brand__logo"><img src="{{ '/assets/img/brand/logo.svg' | url }}" alt="" width="56" height="64"></span>
-      <span class="brand__name">{{ site.name }}</span>
-      <span class="brand__team">Team {{ site.teamNumber }}</span>
+    <a class="masthead" href="{{ '/' | url }}">
+      <span class="masthead__badge"><img src="{{ '/assets/img/brand/logo-gradient.svg' | url }}" alt="" width="112" height="128"></span>
+      <span class="masthead__name">{% for line in site.headerName %}<span>{{ line }}</span> {% endfor %}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
