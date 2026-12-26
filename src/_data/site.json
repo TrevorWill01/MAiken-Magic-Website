@@ -1,5 +1,9 @@
 {
   "name": "M'Aiken Magic",
+  "headerName": [
+    "M'Aiken Magic",
+    "Robotics"
+  ],
   "longName": "M'Aiken Magic STEM Education Foundation",
   "team": "FIRST Robotics Competition Team 1102",
   "teamNumber": "1102",
@@ -41,6 +45,10 @@
     {
       "label": "Sponsors",
       "url": "/sponsors/"
+    },
+    {
+      "label": "Resources",
+      "url": "/resources/"
     },
     {
       "label": "FAQ",

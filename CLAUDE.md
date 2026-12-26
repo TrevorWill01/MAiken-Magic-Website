@@ -14,9 +14,10 @@ It is a static site built with [Eleventy](https://www.11ty.dev/) and published t
 | Competitions and other dates | `src/_data/events.json` |
 | Sponsors and giving levels | `src/_data/sponsors.json` |
 | FAQ questions and answers | `src/_data/faqs.json` |
+| Handbook and other documents (Resources page) | `src/_data/resources.json`, with files in `src/assets/files/` |
 | Mentors (Mentors page) | `src/_data/leadership.json` |
 | Subteam descriptions | `src/_data/subteams.json` |
-| FRC, FLL, and off-season program blurbs (Home page) | `src/_data/programs.json` |
+| FRC and FLL program blurbs (Home page) | `src/_data/programs.json` |
 | Past robots (Robots page) | `src/_data/robots.json` and `src/assets/img/robots/` |
 | Photos on About | `src/_data/photos.json` and `src/assets/img/photos/` |
 | Team photo on Home | `homePhoto` in `src/_data/site.json` and `src/assets/img/photos/` |
@@ -36,7 +37,7 @@ src/
     css/tokens.css          every color, font, and size. Restyle here first.
     css/site.css            components and layout
     css/fonts.css           @font-face rules (do not hand-edit)
-    fonts/                  Bebas Neue and Source Sans 3, self-hosted
+    fonts/                  Bebas Neue, Source Sans 3, and Orbitron, self-hosted
     img/                    brand/ (team logo), photos/, robots/, sponsors/
     js/site.js              mobile menu. Nothing else.
   *.njk                     one file per page
@@ -133,7 +134,14 @@ Five project skills in `.claude/skills/` cover the common jobs and carry their o
 
 ## The team logo
 
-The dragon logo is `src/assets/img/brand/logo.svg`: one solid shape in `--leaf` green (#24a21b), so it reads on the black header and footer and on light sections. Do not place it on moss, where the greens clash, and do not recolor or redraw it. The favicon and touch icon were made from the previous logo and have not been updated.
+There are two versions of the dragon logo in `src/assets/img/brand/`. Do not recolor or redraw either one.
+
+- `logo-gradient.svg` is the main logo, bright green fading to dark green. It is in the black header badge and on the About page. Its darkest edges fade on black, which the team chose for the header; anywhere else, use it on light backgrounds only.
+- `logo.svg` is one solid shape in `--leaf` green, for black backgrounds: the footer and the load-in screen. Do not place it on moss, where the greens clash.
+
+The header name (`headerName` in `site.json`) uses Orbitron (`--font-wordmark`) in the logo's gradient colors, ending lighter so it reads on black. Do not use Orbitron anywhere else.
+
+The favicon and touch icon were made from an older logo and have not been updated.
 
 ## Open items a human has to confirm
 

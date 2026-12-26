@@ -84,8 +84,12 @@ a:hover { color: var(--black); }
 .teeth--black { --tooth: var(--black); --gap: var(--fog); }
 .teeth--black-on-moss { --tooth: var(--black); --gap: var(--moss); }
 
-/* ---------- Header ---------- */
+/* ---------- Header ----------
+   A black band with the gradient logo in a round badge that hangs below it, the team name
+   in the same gradient (ending lighter, so it reads on black), and the menu. The badge is wider than the band is tall. */
 .site-header {
+  --band-h: 8rem;
+  --badge: 11.5rem;
   background: var(--black);
   color: var(--on-dark);
   --focus: var(--fog);
@@ -97,8 +101,37 @@ a:hover { color: var(--black); }
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  min-height: 4.75rem;
+  min-height: var(--band-h);
 }
+.masthead { display: flex; align-items: center; min-height: var(--band-h); padding-left: calc(var(--badge) - 1.75rem); position: relative; z-index: 2; text-decoration: none; }
+.masthead__badge {
+  position: absolute;
+  left: -1.75rem;
+  top: -0.75rem;
+  display: grid;
+  place-items: center;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  background: var(--black);
+}
+.masthead__badge img { display: block; height: calc(var(--badge) * 0.76); width: auto; }
+.masthead__name {
+  font-family: var(--font-wordmark);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--logo-bright);
+}
+.masthead__name span { display: block; white-space: nowrap; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .masthead__name { background: linear-gradient(var(--logo-bright) 15%, color-mix(in srgb, var(--logo-bright) 60%, var(--logo-dark)) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) { .masthead__name { color: LinkText; } }
+
+/* Footer brand */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -110,13 +143,11 @@ a:hover { color: var(--black); }
 .brand__logo { display: block; flex: none; height: 4rem; }
 .brand__logo img { display: block; height: 100%; width: auto; }
 @media (max-width: 30rem) { .brand__logo { height: 3.25rem; } }
-.about-test { font-family: var(--font-display); font-size: var(--display-xl); font-weight: 700; line-height: 1; color: var(--black); margin: 0; }
-.about-logo { display: block; width: min(220px, 60%); height: auto; margin-top: 2.25rem; }
 .brand__name { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.02em; line-height: 1; }
-.brand__team { font-size: var(--step--1); color: var(--on-dark-soft); line-height: 1; padding-left: 0.75rem; border-left: 1px solid rgb(238 241 234 / 0.3); }
+.about-logo { display: block; width: min(220px, 60%); height: auto; margin-top: 2.25rem; }
 
-.nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); }
-.nav__list { display: flex; gap: clamp(0.9rem, 2vw, 1.6rem); list-style: none; margin: 0; padding: 0; }
+.nav { display: flex; align-items: center; gap: 1.25rem; }
+.nav__list { display: flex; gap: 1.15rem; list-style: none; margin: 0; padding: 0; }
 .nav__list a {
   color: var(--on-dark);
   text-decoration: none;
@@ -141,8 +172,7 @@ a:hover { color: var(--black); }
   cursor: pointer;
 }
 
-@media (max-width: 68rem) {
-  .brand__team { display: none; }
+@media (max-width: 76.5rem) {
   .js .nav-toggle { display: inline-block; }
   .js .nav {
     display: none;
@@ -151,16 +181,23 @@ a:hover { color: var(--black); }
     right: 0;
     top: 100%;
     background: var(--black);
-    padding: 1rem var(--gutter) 1.75rem;
+    padding: 3.25rem var(--gutter) 1.75rem;
     flex-direction: column;
     align-items: stretch;
-    border-top: 1px solid rgb(238 241 234 / 0.2);
+    border-bottom: 6px solid var(--moss);
   }
   .js .nav.is-open { display: flex; }
   .nav__list { flex-direction: column; gap: 0.25rem; }
   .nav .btn { text-align: center; padding: 0.85rem 1.4rem; font-size: 1.0625rem; margin-top: 0.75rem; }
   .nav__list a { display: block; padding-block: 0.7rem; font-size: 1.25rem; }
-  .no-js .nav, .nav { flex-wrap: wrap; }
+  .no-js .site-header .wrap, .no-js .nav, .nav { flex-wrap: wrap; }
+}
+@media (max-width: 40rem) {
+  .site-header { --band-h: 5rem; --badge: 7.25rem; }
+  .site-header .wrap { gap: 0.4rem; }
+  .masthead { padding-left: calc(var(--badge) - 0.9rem); }
+  .masthead__badge { left: -1.1rem; top: -0.5rem; }
+  .masthead__name { font-size: clamp(0.65rem, 4.4vw - 0.22rem, 1.1rem); }
 }
 
 /* ---------- Buttons ---------- */
@@ -184,8 +221,8 @@ a:hover { color: var(--black); }
 .band--moss .btn--line, .band--black .btn--line { color: var(--on-dark); }
 .band--moss .btn--line:hover, .band--black .btn--line:hover { background: var(--on-dark); color: var(--black); border-color: var(--on-dark); }
 .btn--line:hover { background: var(--black); color: var(--on-dark); border-color: var(--black); }
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
 .site-header .btn { padding: 0.55rem 1.15rem; font-size: 1rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
 
 /* ---------- Load-in screen ----------
    Two black doors, left and right, meet at the middle with the stage (logo, plus the circle for "summon")

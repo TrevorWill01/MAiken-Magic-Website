@@ -9,6 +9,8 @@
   --black: #000000;       /* secondary */
   --fog: #eef1ea;         /* light sections */
   --fog-2: #dde4d6;       /* alternate light sections */
+  --logo-bright: #27b71e; /* the two ends of the logo gradient; also the header wordmark */
+  --logo-dark: #114410;
   --leaf: #24a21b;        /* accent on dark backgrounds */
   --ember: #e8a33d;       /* the spark: the hero sigil and the preview badge, nothing else */
 
@@ -21,6 +23,7 @@
 
   /* Type */
   --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-wordmark: "Orbitron", "Bebas Neue", sans-serif; /* header name only */
   --font-body: "Source Sans 3", Calibri, "Segoe UI", system-ui, sans-serif;
 
   --step--1: 0.9375rem;
